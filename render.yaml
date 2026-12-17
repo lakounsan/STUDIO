@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: dubber-studios-api
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SERVE_FRONTEND
+        value: "false"
+      - key: DUB_STORAGE_DIR
+        value: /var/data/dubber-studios
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB_NAME
+        value: dubber_studios
+      - key: JWT_SECRET
+        generateValue: true
+      - key: R2_ACCOUNT_ID
+        sync: false
+      - key: R2_ACCESS_KEY_ID
+        sync: false
+      - key: R2_SECRET_ACCESS_KEY
+        sync: false
+      - key: R2_BUCKET_NAME
+        value: dubber-studios
+      - key: R2_ENDPOINT
+        sync: false
+    disk:
+      name: dubber-studios-data
+      mountPath: /var/data
+      sizeGB: 20

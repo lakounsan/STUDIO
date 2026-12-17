@@ -1,0 +1,8 @@
+{
+  "name": "DUBBER STUDIOS",
+  "description": "AI Video Translation and Dubbing Studio",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
